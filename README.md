@@ -26,3 +26,13 @@ Môn: DS102.R11.CNVN.2 - Thực hành.
   - Dùng dữ liệu đã cào ở BTTH1 (`data.json`), em trích xuất các thuộc tính thực tế của sản phẩm (`title_length`, `word_count`, phân loại mặt hàng `is_music`, `is_clothing`, `is_bundle`) để xây dựng bài toán hồi quy dự đoán giá bán (`price`).
   - Mô hình OLS tự code bằng NumPy thuần đạt R^2 khoảng 52.23 trên tập Test, biểu đồ phân tán so sánh giá thực tế vs giá dự đoán được lưu tại `figures/bonus_regression.png`.
 
+**4. Thư mục BTTH4 (Support Vector Machine):**
+- **Dữ liệu Chest X-Ray (Thầy cấp):** Sử dụng bộ dữ liệu ảnh X-Ray phân loại viêm phổi (Pneumonia vs Normal), resize 512x512 theo đúng yêu cầu đề bài:
+  - `assignment_3.py`: Cài đặt thuật toán Soft-Margin SVM tối ưu bằng Stochastic Gradient Descent (SGD) trên hàm mất mát Hinge Loss thuần bằng thư viện NumPy. Mô hình đạt F1-score khoảng 84.91% trên tập Test.
+  - `assignment_4.py`: Đối chiếu trực tiếp giữa mô hình Soft-Margin SVM tự code và `LinearSVC` của thư viện Scikit-Learn trên cùng tập dữ liệu.
+  - *(Bỏ qua Assignment 1 và 2 theo hướng dẫn giảm tải của thầy do phương pháp SMO giải bài toán quy hoạch đối ngẫu KKT trên ảnh 512x512 quá nặng).*
+- **Dữ liệu tự crawl (Phần Bonus - `assignment_bonus.py`):**
+  - Tận dụng bộ dữ liệu sản phẩm cào ở BTTH1 (`data.json`), em xây dựng bài toán phân loại nhị phân SVM để phân biệt mặt hàng Âm nhạc (`Music`: CD, Vinyl, Cassette...) và Hàng lưu niệm/Thời trang (`Merchandise`: T-shirt, Hoodie, Phụ kiện...).
+  - Trích xuất các đặc trưng: `price`, `title_length`, `word_count` và chuẩn hóa Z-Score trên tập Train rồi áp sang Test.
+  - Mô hình Soft-Margin SVM tự cài đặt bằng NumPy thuần đạt F1-score khoảng 81.63% trên tập Test (vượt trội hơn so với `LinearSVC` của Sklearn đạt khoảng 78.26%).
+  - Biểu đồ hàm Hinge loss và ma trận nhầm lẫn của bài bonus được lưu sẵn tại `figures/loss_bonus.png` và `figures/cm_bonus.png`.
