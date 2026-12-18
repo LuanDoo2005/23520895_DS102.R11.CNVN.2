@@ -36,3 +36,13 @@ Môn: DS102.R11.CNVN.2 - Thực hành.
   - Trích xuất các đặc trưng: `price`, `title_length`, `word_count` và chuẩn hóa Z-Score trên tập Train rồi áp sang Test.
   - Mô hình Soft-Margin SVM tự cài đặt bằng NumPy thuần đạt F1-score khoảng 81.63% trên tập Test (vượt trội hơn so với `LinearSVC` của Sklearn đạt khoảng 78.26%).
   - Biểu đồ hàm Hinge loss và ma trận nhầm lẫn của bài bonus được lưu sẵn tại `figures/loss_bonus.png` và `figures/cm_bonus.png`.
+
+**5. Thư mục BTTH5 (K-Means Clustering & Gaussian Mixture Model):**
+- **K-Means (Assignment 1–3):** Cài đặt thuật toán K-Means bằng NumPy, cập nhật nhãn và tâm cụm lặp theo EM trên dữ liệu Gaussian mô phỏng:
+  - `kmeans_assignment_1.py`: Chạy với nhiều seed khởi tạo. Seed 1 cho hàm mục tiêu `J = 2797.23`, trong khi seed 10 và 25 cho `J` khoảng `1121.84`, cho thấy kết quả phụ thuộc vào tâm khởi tạo.
+  - `kmeans_assignment_2.py`: Thử nghiệm các cụm không cân bằng theo guideline (`200/200/1000` điểm); một lần chạy cho kích thước cụm dự đoán `973/226/201` (thứ tự nhãn cụm có thể thay đổi). Lưu ý đề trong notebook ghi số lượng cụm đầu tiên là `1200`, khác với cấu hình trong guideline.
+  - `kmeans_assignment_3.py`: Thử nghiệm một cụm có covariance kéo dài theo trục ngang. K-Means chia vùng dữ liệu này giữa các cụm; một lần chạy cho kích thước `250/203/147`, thể hiện hạn chế của khoảng cách Euclid với cụm không có dạng hình cầu.
+- **Gaussian Mixture Model (Assignment 1–2):** Cài đặt GMM và các bước E-step/M-step bằng NumPy; dùng regularization để ổn định ma trận hiệp phương sai.
+  - `gmm_assignment_1.py`: Huấn luyện trên dữ liệu Gaussian mô phỏng; EM dừng sau 37 vòng ở lần chạy ghi nhận. Trọng số trộn xấp xỉ `0.333/0.332/0.336`; covariance của cụm kéo dài học được phương sai khoảng `8.51` theo trục ngang và `1.13` theo trục dọc.
+  - `gmm_assignment_2.py`: Phân cụm màu ảnh `data/sample.jpg` với `K=3`, nhận diện nền dựa trên nhãn xuất hiện nhiều nhất ở viền ảnh. Ảnh ghép đầu vào, mask và kết quả lưu tại `Output_Evidence/gmm_ass2_background_removal.png`. Vì màu lông chó và sàn có vùng gần nhau, kết quả còn mất một phần lông sáng và giữ sót một số vùng nền; đây là kết quả phân đoạn gần đúng.
+- Các biểu đồ K-Means và GMM được lưu trong `BTTH5/Output_Evidence/`.

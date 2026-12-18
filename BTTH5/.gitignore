@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+BTTH05.md
+HUONG_DAN_*.md
+*.pdf
